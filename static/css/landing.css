@@ -163,3 +163,62 @@
 .mock-bar-orange { background: #f39c12; }
 .mock-bar-blue   { background: #3498db; }
 .mock-bar-purple { background: #9b59b6; }
+
+/* ------------------------------------------------------------ */
+/* Video modal                                                  */
+/* ------------------------------------------------------------ */
+
+.video-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.video-modal.is-open {
+    display: flex;
+}
+
+.video-modal-inner {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+}
+
+.video-modal-close {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    opacity: 0.85;
+}
+
+.video-modal-close:hover {
+    opacity: 1;
+}
+
+.video-modal-embed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #000;
+}
+
+.video-modal-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
