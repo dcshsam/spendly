@@ -115,7 +115,39 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    return "Profile page — coming in Step 4"
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+
+    user = {
+        "name": "Priya Sharma",
+        "email": "priya@example.com",
+        "member_since": "January 2025",
+        "initials": "PS",
+    }
+    stats = {
+        "total_spent": "₹5,399",
+        "transaction_count": 8,
+        "top_category": "Shopping",
+    }
+    transactions = [
+        {"date": "15 Jun 2026", "description": "Lunch with colleagues", "category": "Food", "amount": "₹580"},
+        {"date": "11 Jun 2026", "description": "Cotton kurtas from Fabindia", "category": "Shopping", "amount": "₹1,850"},
+        {"date": "09 Jun 2026", "description": "Netflix subscription", "category": "Entertainment", "amount": "₹649"},
+        {"date": "07 Jun 2026", "description": "Pharmacy – vitamins", "category": "Health", "amount": "₹450"},
+        {"date": "05 Jun 2026", "description": "Electricity bill", "category": "Bills", "amount": "₹1,200"},
+    ]
+    categories = [
+        {"name": "Shopping", "amount": "₹1,850", "pct": 34},
+        {"name": "Bills", "amount": "₹1,200", "pct": 22},
+        {"name": "Food", "amount": "₹900", "pct": 17},
+        {"name": "Entertainment", "amount": "₹649", "pct": 12},
+        {"name": "Health", "amount": "₹450", "pct": 8},
+        {"name": "Other", "amount": "₹200", "pct": 4},
+        {"name": "Transport", "amount": "₹150", "pct": 3},
+    ]
+    return render_template("profile.html",
+                           user=user, stats=stats,
+                           transactions=transactions, categories=categories)
 
 
 @app.route("/expenses/add")

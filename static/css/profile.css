@@ -1,0 +1,370 @@
+/* Profile Page Styles */
+
+.profile-page {
+  background-color: var(--paper);
+  padding: 2rem 1rem;
+}
+
+.profile-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Card Styles */
+.profile-card {
+  background-color: var(--paper-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+
+/* Section 1: User Info Card */
+.profile-header-card {
+  padding: 3rem;
+}
+
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--paper-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--ink);
+  margin: 0 0 0.5rem 0;
+  font-weight: 400;
+}
+
+.profile-meta {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  margin: 0 0 1rem 0;
+}
+
+.profile-badge {
+  display: inline-block;
+  background-color: var(--accent-light);
+  color: var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Section 2: Summary Stats */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background-color: var(--paper-warm);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--ink);
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Section 3: Transaction History */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.profile-table thead {
+  background-color: var(--paper-warm);
+}
+
+.profile-table th {
+  padding: 1rem;
+  text-align: left;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.profile-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--ink);
+}
+
+.profile-table td.amount {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Category Badges */
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.badge-food {
+  background-color: var(--accent-light);
+  color: var(--accent);
+}
+
+.badge-shopping {
+  background-color: var(--accent-2-light);
+  color: var(--accent-2);
+}
+
+.badge-bills {
+  background-color: var(--danger-light);
+  color: var(--danger);
+}
+
+.badge-entertainment {
+  background-color: var(--paper-warm);
+  color: var(--ink-muted);
+}
+
+.badge-health,
+.badge-transport,
+.badge-other {
+  background-color: var(--paper-warm);
+  color: var(--ink-muted);
+}
+
+/* Section 4: Category Breakdown */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 80px;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bar-label {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.bar-track {
+  height: 8px;
+  background-color: var(--border-soft);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  transition: width 0.3s ease;
+}
+
+.bar-fill-shopping {
+  background-color: var(--accent-2);
+}
+
+.bar-fill-bills {
+  background-color: var(--danger);
+}
+
+.bar-fill-food {
+  background-color: var(--accent);
+}
+
+.bar-fill-entertainment {
+  background-color: var(--ink-muted);
+}
+
+.bar-fill-health,
+.bar-fill-transport,
+.bar-fill-other {
+  background-color: var(--ink-faint);
+}
+
+.bar-amount {
+  text-align: right;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .profile-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-table {
+    font-size: 0.85rem;
+  }
+
+  .profile-table th,
+  .profile-table td {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 1rem;
+  }
+
+  .profile-container {
+    gap: 1.5rem;
+  }
+
+  .profile-card {
+    padding: 1.5rem;
+  }
+
+  .profile-header-card {
+    padding: 1.5rem;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .profile-avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+  }
+
+  .profile-name {
+    font-size: 1.5rem;
+  }
+
+  .profile-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 1.5rem;
+  }
+
+  .profile-table {
+    font-size: 0.75rem;
+    overflow-x: auto;
+    display: block;
+  }
+
+  .profile-table thead,
+  .profile-table th {
+    display: none;
+  }
+
+  .profile-table tbody,
+  .profile-table tr {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .profile-table td {
+    display: block;
+    padding: 0.5rem 0;
+    border: none;
+    text-align: left;
+  }
+
+  .profile-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-right: 0.5rem;
+  }
+
+  .profile-table td.amount {
+    text-align: left;
+  }
+
+  .bar-row {
+    grid-template-columns: 100px 1fr 70px;
+    gap: 0.75rem;
+  }
+
+  .bar-label {
+    font-size: 0.85rem;
+  }
+
+  .bar-amount {
+    font-size: 0.85rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    margin: 0 0 1rem 0;
+  }
+}
