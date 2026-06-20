@@ -1,78 +1,54 @@
-# Spec: Profile Page Design
+# Spec: Profile Page
 
 ## Overview
-
-Implement the profile page (`/profile`) so logged-in users can view their account information and a summary of their expense tracking activity. This step displays the user's name, email, and account creation date, along with a summary card showing total expenses, number of transactions, and average spending per category. This foundation prepares for later features like editing profile information and detailed expense management.
+This feature replaces the `/profile` stub with a fully designed profile page showing static, hardcoded data. The goal is to establish the complete UI layout — user info card, transaction history table, summary stats, and category breakdown — before any real database queries are wired up in Step 5. Building the UI first lets the team validate the design in isolation and ensures the templates are ready for the backend-connection step.
 
 ## Depends on
-
-- **Step 2: Registration** — requires users to exist in the database
-- **Step 3: Login and Logout** — users must be authenticated to access the profile page
+- Step 1: Database setup (schema must exist)
+- Step 2: Registration (user accounts must be creatable)
+- Step 3: Login + Logout (session must be set; `/profile` must be a protected route)
 
 ## Routes
-
-- `GET /profile` — Display the authenticated user's profile page (logged-in only)
+- GET /profile — render the profile page — logged-in only (redirect to /login if not authenticated)
 
 ## Database changes
-
-No new tables or columns needed. Uses existing `users` and `expenses` tables:
-- `users`: id, name, email, created_at
-- `expenses`: user_id, amount, category, date, description
+No database changes. The existing `users` and `expenses` tables are sufficient.
 
 ## Templates
-
-- **Create:** `templates/profile.html` — User profile page with account info, expense summary, and recent transactions
-- **Modify:** None (existing templates remain unchanged)
+- Create: `templates/profile.html` — full profile page extending `base.html`; contains four sections:
+  1. **User info card** — avatar initials, name, email, member-since date (all hardcoded)
+  2. **Summary stats row** — total spent, number of transactions, top category (hardcoded)
+  3. **Transaction history table** — list of recent expenses with date, description, category badge, amount (hardcoded rows)
+  4. **Category breakdown** — per-category totals displayed as a simple list or progress-bar rows (hardcoded)
 
 ## Files to change
-
-- `app.py` — Update `/profile` route to fetch user data, calculate expense summaries, and render the profile template (currently returns a stub string)
+- `app.py` — replace the `/profile` stub with a real view function that:
+  - Redirects unauthenticated users to `/login`
+  - Passes hardcoded context variables to `profile.html`
 
 ## Files to create
-
-- `templates/profile.html` — New profile page template
+- `templates/profile.html`
 
 ## New dependencies
-
 No new dependencies.
 
 ## Rules for implementation
-
-- Use **parameterized queries only** — never interpolate user input into SQL
-- The `/profile` route must:
-  - Check if user is logged in; redirect to `/login` if not
-  - Fetch current user data from `users` table
-  - Calculate total expenses (SUM of all expenses for this user)
-  - Calculate count of transactions (COUNT of all expenses for this user)
-  - Fetch the 5 most recent expenses for this user (ordered by date DESC)
-- CSS must use variables from `style.css` `:root` — never hardcode colors
-- The template must extend `base.html`
-- Profile page layout:
-  - **Account Info Card**: Display user's name, email, and account creation date (formatted as "Joined [Month] [Year]")
-  - **Expense Summary Card**: Show total expenses (₹ currency), number of transactions, and average per category (if any expenses exist)
-  - **Recent Transactions Section**: List the 5 most recent expenses with category, amount, date, and description (in a table or card list)
-  - If no expenses exist, show a friendly message encouraging the user to add their first expense
-- All amounts must be formatted with ₹ symbol and 2 decimal places
-- Dates must be formatted consistently (e.g., "6 Jun 2026")
-- Profile page must be responsive (work on mobile, tablet, desktop)
-- Navigation in `base.html` already shows the logged-in user's first name — the profile page reinforces this identity
+- No SQLAlchemy or ORMs — use raw sqlite3 via `get_db()` if any DB call is ever needed
+- Parameterised queries only — never string-format SQL
+- Passwords hashed with werkzeug (no changes to auth in this step)
+- Use CSS variables — never hardcode hex values
+- All templates extend `base.html`
+- No inline styles
+- Authentication guard: check `session.get("user_id")`; if absent, `redirect(url_for("login"))`
+- All data passed to the template must be hardcoded Python dicts/lists in `app.py` — no DB queries in this step
+- Category badges must use a CSS class, not inline colour styles
 
 ## Definition of done
-
-- [ ] GET `/profile` requires authentication (redirects to `/login` if not logged in)
-- [ ] Profile page displays user's full name in a header or card
-- [ ] Profile page displays user's email address
-- [ ] Profile page displays account creation date (formatted as "Joined [Month] [Year]")
-- [ ] Profile page displays total expenses (sum of all user's expenses in ₹)
-- [ ] Profile page displays count of total transactions
-- [ ] Profile page shows average expense per category (if expenses exist)
-- [ ] Profile page lists the 5 most recent expenses with category, amount, date, and description
-- [ ] If user has no expenses, a friendly message is shown (e.g., "No expenses yet. Start tracking!")
-- [ ] All amounts are formatted with ₹ symbol and exactly 2 decimal places
-- [ ] All dates are consistently formatted (e.g., "15 Jun 2026")
-- [ ] Profile page extends `base.html` and matches the design system
-- [ ] CSS uses variables from `style.css` — no hardcoded colors
-- [ ] Profile page is responsive and works on mobile (600px), tablet (900px), and desktop
-- [ ] Demo user (demo@spendly.com) can log in and view a populated profile with sample expenses
-- [ ] Navigation bar correctly shows logged-in user's first name
-- [ ] Page styling matches the rest of the Spendly app (color palette, fonts, spacing)
+- [ ] Visiting `/profile` without being logged in redirects to `/login`
+- [ ] Visiting `/profile` while logged in returns HTTP 200
+- [ ] The page displays a user info card with a name and email
+- [ ] The page displays at least three summary stat values (e.g. total spent, transaction count, top category)
+- [ ] The page displays a transaction history table with at least three hardcoded rows
+- [ ] The page displays a category breakdown section with at least three categories
+- [ ] The navbar shows the logged-in state (username + logout link)
+- [ ] No hex colour values appear in `profile.html` — only CSS variables

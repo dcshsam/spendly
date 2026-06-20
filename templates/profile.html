@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile — Spendly{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+    <div class="profile-inner">
+
+        <!-- User Info Card -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {% set initials = current_user['name'].split()[0][0] + current_user['name'].split()[-1][0] if ' ' in current_user['name'] else current_user['name'][0] * 2 %}
+                {{ initials | upper }}
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name">{{ current_user['name'] }}</h1>
+                <p class="profile-email">{{ current_user['email'] }}</p>
+                <p class="profile-since">Joined Jun 2026</p>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="profile-stats">
+            <div class="profile-stat-card">
+                <div class="profile-stat-value">₹{{ '%.2f'|format(stats.total_spent) }}</div>
+                <div class="profile-stat-label">Total Spent</div>
+            </div>
+            <div class="profile-stat-card">
+                <div class="profile-stat-value">{{ stats.transaction_count }}</div>
+                <div class="profile-stat-label">Transactions</div>
+            </div>
+            <div class="profile-stat-card">
+                <div class="profile-stat-value">{{ stats.top_category }}</div>
+                <div class="profile-stat-label">Top Category</div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="profile-section">
+            <h2 class="profile-section-title">Recent Transactions</h2>
+            <div class="profile-card">
+                {% if recent_expenses %}
+                <table class="expense-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th class="expense-amount">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for expense in recent_expenses %}
+                        <tr>
+                            <td>{{ expense.date }}</td>
+                            <td>{{ expense.description }}</td>
+                            <td>
+                                <span class="category-badge cat-{{ expense.category | lower | replace(' ', '-') }}">
+                                    {{ expense.category }}
+                                </span>
+                            </td>
+                            <td class="expense-amount">₹{{ '%.2f'|format(expense.amount) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="color: var(--ink-muted); text-align: center; padding: 2rem;">No expenses yet. Start tracking your spending!</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="profile-section">
+            <h2 class="profile-section-title">Category Breakdown</h2>
+            <div class="profile-card">
+                {% if categories %}
+                <div class="cat-breakdown">
+                    {% for cat in categories %}
+                    <div class="cat-breakdown-row">
+                        <div class="cat-name" style="color: var(--ink-soft); font-size: 0.9rem; font-weight: 500;">{{ cat.name }}</div>
+                        <div class="cat-bar-track">
+                            <div class="cat-bar" data-pct="{{ cat.pct }}"></div>
+                        </div>
+                        <div class="cat-amount" style="text-align: right; font-weight: 500; color: var(--ink); font-size: 0.9rem;">₹{{ '%.2f'|format(cat.total) }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p style="color: var(--ink-muted); text-align: center; padding: 2rem;">No category data yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.querySelectorAll('.cat-bar').forEach(bar => {
+        const pct = bar.dataset.pct;
+        bar.style.width = pct + '%';
+    });
+</script>
+{% endblock %}
