@@ -115,31 +115,7 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    user = get_current_user()
-    if not user:
-        return redirect(url_for("login"))
-    stats = {
-        "total_spent": 5399.00,
-        "transaction_count": 8,
-        "top_category": "Shopping",
-    }
-    recent_expenses = [
-        {"date": "15 Jun 2026", "description": "Lunch with colleagues",      "category": "Food",          "amount": 580.00},
-        {"date": "11 Jun 2026", "description": "Cotton kurtas from Fabindia", "category": "Shopping",      "amount": 1850.00},
-        {"date": "09 Jun 2026", "description": "Netflix subscription",        "category": "Entertainment", "amount": 649.00},
-        {"date": "07 Jun 2026", "description": "Pharmacy - vitamins",         "category": "Health",        "amount": 450.00},
-        {"date": "05 Jun 2026", "description": "Electricity bill",            "category": "Bills",         "amount": 1200.00},
-    ]
-    categories = [
-        {"name": "Shopping",      "total": 1850.00, "pct": 100},
-        {"name": "Bills",         "total": 1200.00, "pct": 65},
-        {"name": "Food",          "total":  900.00, "pct": 49},
-        {"name": "Entertainment", "total":  649.00, "pct": 35},
-        {"name": "Health",        "total":  450.00, "pct": 24},
-        {"name": "Other",         "total":  200.00, "pct": 11},
-        {"name": "Transport",     "total":  150.00, "pct":  8},
-    ]
-    return render_template("profile.html", stats=stats, recent_expenses=recent_expenses, categories=categories)
+    return "Profile page — coming in Step 4"
 
 
 @app.route("/expenses/add")
