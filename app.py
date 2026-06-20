@@ -100,7 +100,7 @@ def login():
         return render_template("login.html", error="Invalid email or password", email=email)
 
     session["user_id"] = user["id"]
-    return redirect(url_for("landing"))
+    return redirect(url_for("profile"))
 
 
 # ------------------------------------------------------------------ #
