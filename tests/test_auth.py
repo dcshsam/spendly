@@ -23,7 +23,7 @@ class TestLogin:
             "password": "demo123"
         }, follow_redirects=False)
         assert response.status_code == 302
-        assert response.headers["Location"].endswith("/")
+        assert response.headers["Location"].endswith("/profile")
 
     def test_post_login_wrong_password(self, client, setup_user):
         response = client.post("/login", data={

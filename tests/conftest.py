@@ -11,11 +11,6 @@ def app():
 
 
 @pytest.fixture()
-def client(app):
-    return app.test_client()
-
-
-@pytest.fixture()
 def db_conn():
     conn = sqlite3.connect(":memory:")
     conn.row_factory = sqlite3.Row
@@ -40,6 +35,13 @@ def db_conn():
         );
     """)
     conn.commit()
-    with patch("app.get_db", return_value=conn):
-        yield conn
+    yield conn
     conn.close()
+
+
+@pytest.fixture()
+def client(app, db_conn):
+    patch_db_module = patch("database.db.get_db", return_value=db_conn)
+    patch_db_module.start()
+    yield app.test_client()
+    patch_db_module.stop()
