@@ -41,6 +41,16 @@
     <!-- Section 3: Transaction History -->
     <div class="profile-card">
       <h2 class="section-title">Transaction History</h2>
+
+      <form class="filter-bar" method="get">
+        <input type="date" name="start" value="{{ start or '' }}" class="form-input">
+        <input type="date" name="end" value="{{ end or '' }}" class="form-input">
+        <button type="submit" class="btn-ghost">Filter</button>
+        {% if start or end %}
+        <a href="{{ url_for('profile') }}" class="filter-clear">Clear filter</a>
+        {% endif %}
+      </form>
+
       <table class="profile-table">
         <thead>
           <tr>

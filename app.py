@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session
 from database.db import get_db, init_db, seed_db
 from database.queries import get_user_by_id, get_summary_stats, get_recent_transactions, get_category_breakdown
 from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import datetime
 import sqlite3
 import os
 
@@ -12,6 +13,15 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-change-in-prod")
 # ------------------------------------------------------------------ #
 # Helpers                                                             #
 # ------------------------------------------------------------------ #
+
+def _parse_date(value):
+    if not value:
+        return None
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").strftime("%Y-%m-%d")
+    except ValueError:
+        return None
+
 
 def get_current_user():
     user_id = session.get("user_id")
@@ -120,14 +130,18 @@ def profile():
     if not user_id:
         return redirect(url_for("login"))
 
+    start = _parse_date(request.args.get("start"))
+    end = _parse_date(request.args.get("end"))
+
     conn = get_db()
     user = get_user_by_id(user_id, conn)
-    stats = get_summary_stats(user_id, conn)
-    transactions = get_recent_transactions(user_id, limit=10, conn=conn)
-    categories = get_category_breakdown(user_id, conn=conn)
+    stats = get_summary_stats(user_id, date_from=start, date_to=end, conn=conn)
+    transactions = get_recent_transactions(user_id, limit=10, date_from=start, date_to=end, conn=conn)
+    categories = get_category_breakdown(user_id, date_from=start, date_to=end, conn=conn)
     result = render_template("profile.html",
                              user=user, stats=stats,
-                             transactions=transactions, categories=categories)
+                             transactions=transactions, categories=categories,
+                             start=start, end=end)
     conn.close()
     return result
 

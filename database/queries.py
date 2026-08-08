@@ -6,6 +6,17 @@ def _get_connection():
     return get_db()
 
 
+def _date_filter_clause(date_from, date_to):
+    clause, params = "", []
+    if date_from:
+        clause += " AND date >= ?"
+        params.append(date_from)
+    if date_to:
+        clause += " AND date <= ?"
+        params.append(date_to)
+    return clause, params
+
+
 def get_user_by_id(user_id, conn=None):
     if conn is None:
         conn = _get_connection()
@@ -35,28 +46,31 @@ def get_user_by_id(user_id, conn=None):
     }
 
 
-def get_summary_stats(user_id, conn=None):
+def get_summary_stats(user_id, date_from=None, date_to=None, conn=None):
     if conn is None:
         conn = _get_connection()
         should_close = True
     else:
         should_close = False
 
+    clause, date_params = _date_filter_clause(date_from, date_to)
+    params = (user_id, *date_params)
+
     total_row = conn.execute(
-        "SELECT COALESCE(SUM(amount), 0) AS total FROM expenses WHERE user_id = ?",
-        (user_id,)
+        f"SELECT COALESCE(SUM(amount), 0) AS total FROM expenses WHERE user_id = ?{clause}",
+        params
     ).fetchone()
     total = total_row["total"]
 
     count_row = conn.execute(
-        "SELECT COUNT(*) AS count FROM expenses WHERE user_id = ?",
-        (user_id,)
+        f"SELECT COUNT(*) AS count FROM expenses WHERE user_id = ?{clause}",
+        params
     ).fetchone()
     count = count_row["count"]
 
     top_cat_row = conn.execute(
-        "SELECT category, SUM(amount) AS total FROM expenses WHERE user_id = ? GROUP BY category ORDER BY total DESC LIMIT 1",
-        (user_id,)
+        f"SELECT category, SUM(amount) AS total FROM expenses WHERE user_id = ?{clause} GROUP BY category ORDER BY total DESC LIMIT 1",
+        params
     ).fetchone()
     top_category = top_cat_row["category"] if top_cat_row else "—"
 
@@ -70,16 +84,18 @@ def get_summary_stats(user_id, conn=None):
     }
 
 
-def get_recent_transactions(user_id, limit=10, conn=None):
+def get_recent_transactions(user_id, limit=10, date_from=None, date_to=None, conn=None):
     if conn is None:
         conn = _get_connection()
         should_close = True
     else:
         should_close = False
 
+    clause, date_params = _date_filter_clause(date_from, date_to)
+
     rows = conn.execute(
-        "SELECT date, description, category, amount FROM expenses WHERE user_id = ? ORDER BY date DESC LIMIT ?",
-        (user_id, limit)
+        f"SELECT date, description, category, amount FROM expenses WHERE user_id = ?{clause} ORDER BY date DESC LIMIT ?",
+        (user_id, *date_params, limit)
     ).fetchall()
 
     if should_close:
@@ -99,16 +115,18 @@ def get_recent_transactions(user_id, limit=10, conn=None):
     return transactions
 
 
-def get_category_breakdown(user_id, conn=None):
+def get_category_breakdown(user_id, date_from=None, date_to=None, conn=None):
     if conn is None:
         conn = _get_connection()
         should_close = True
     else:
         should_close = False
 
+    clause, date_params = _date_filter_clause(date_from, date_to)
+
     rows = conn.execute(
-        "SELECT category, SUM(amount) AS total FROM expenses WHERE user_id = ? GROUP BY category ORDER BY total DESC",
-        (user_id,)
+        f"SELECT category, SUM(amount) AS total FROM expenses WHERE user_id = ?{clause} GROUP BY category ORDER BY total DESC",
+        (user_id, *date_params)
     ).fetchall()
 
     if should_close:
